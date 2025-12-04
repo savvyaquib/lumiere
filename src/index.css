@@ -1,0 +1,131 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 30 8% 8%;
+    --foreground: 40 30% 95%;
+
+    --card: 30 8% 12%;
+    --card-foreground: 40 30% 95%;
+
+    --popover: 30 8% 10%;
+    --popover-foreground: 40 30% 95%;
+
+    --primary: 43 100% 70%;
+    --primary-foreground: 30 8% 8%;
+
+    --secondary: 32 15% 25%;
+    --secondary-foreground: 40 30% 95%;
+
+    --muted: 30 8% 15%;
+    --muted-foreground: 40 15% 65%;
+
+    --accent: 38 90% 85%;
+    --accent-foreground: 30 8% 8%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 40 30% 95%;
+
+    --border: 30 10% 20%;
+    --input: 30 10% 18%;
+    --ring: 43 100% 70%;
+
+    --radius: 0.75rem;
+    
+    /* Premium Design Tokens */
+    --gold: 43 100% 70%;
+    --gold-dark: 38 80% 55%;
+    --cream: 40 30% 95%;
+    --charcoal: 30 8% 8%;
+    --warm-grey: 32 15% 25%;
+    
+    /* Shadows */
+    --shadow-elegant: 0 4px 20px rgba(0, 0, 0, 0.3);
+    --shadow-glow: 0 0 30px rgba(212, 175, 55, 0.15);
+    
+    /* Transitions */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-slow: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 30 8% 8%;
+    --foreground: 40 30% 95%;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+  }
+  
+  .elegant-text {
+    font-family: 'Playfair Display', serif;
+  }
+  
+  .animate-fade-in-up {
+    animation: fadeInUp 0.6s ease-out forwards;
+  }
+  
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .hover-lift {
+    transition: var(--transition-smooth);
+  }
+  
+  .hover-lift:hover {
+    transform: translateY(-4px);
+  }
+  
+  .gold-accent {
+    color: hsl(var(--gold));
+  }
+}
